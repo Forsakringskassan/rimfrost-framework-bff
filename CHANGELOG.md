@@ -2,6 +2,19 @@
 
 Changelog of rimfrost-framework-bff.
 
+## 0.0.5 (2026-12-18)
+
+### Bug Fixes
+
+-  spotless ([09dc7](https://github.com/Forsakringskassan/rimfrost-framework-bff/commit/09dc77aef014663) Nils Elveros)  
+-  take uuid instead of string ([2c38e](https://github.com/Forsakringskassan/rimfrost-framework-bff/commit/2c38e016f7fe9f3) Nils Elveros)  
+-  move InformationsaccessPublicer etc to framework ([6243b](https://github.com/Forsakringskassan/rimfrost-framework-bff/commit/6243b9965b0df64) Nils Elveros)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([f9fac](https://github.com/Forsakringskassan/rimfrost-framework-bff/commit/f9face36e47f561) renovate[bot])  
+## rimfrost-1_3 (2026-11-09)
+
 ## 0.0.4 (2026-11-07)
 
 ### Bug Fixes
