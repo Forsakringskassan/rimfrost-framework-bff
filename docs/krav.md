@@ -17,6 +17,9 @@
   som samtliga felvägar returnerar, istället för att varje BFF bygger sin egen ad-hoc-struktur.
 - **FBFF-FR-01.5** Vid oväntade, okategoriserade fel ska svaret vara HTTP 500 utan att exponera
   stacktrace eller andra interna feldetaljer till klienten.
+- **FBFF-FR-01.6** Ett NPE som kastas av loggningsfiltret i `fk-logging` vid connection-reset ska
+  behandlas som ett nätverksfel enligt FBFF-FR-01.2 även när det inte bär någon `IOException`.
+  Övriga NPE behandlas som oväntade fel enligt FBFF-FR-01.5.
 
 ### FBFF-FR-02 — Hälsokontroll mot bakomliggande tjänst
 
@@ -61,6 +64,20 @@
 - **FBFF-FR-06.3** Ramverket ska inte låta anroparen vänta längre än en konfigurerbar tid på
   att ett event publiceras. Om tiden går ut ska det hanteras som en misslyckad publicering
   enligt FBFF-FR-06.1.
+
+### FBFF-FR-07 — Informationsaccess
+
+- **FBFF-FR-07.1** Ramverket ska tillhandahålla en modell för regeltjänstens GET-svar som
+  innehåller både datat och informationsaccess-data (uppgift, regel, regelversion och
+  användare), generisk över datats typ, så att varje BFF inte definierar egna kopior.
+- **FBFF-FR-07.2** Ramverket ska bygga ett `InformationsaccessEvent` av informationsaccess-datat
+  och det data som visas, med ett unikt id per event, och publicera det till ILoggen enligt
+  FBFF-FR-05.
+- **FBFF-FR-07.3** Om eventet inte kan publiceras, eller svaret saknar informationsaccess-data,
+  ska ramverket kasta ett fel så att inget data visas utan loggad åtkomst. Felet besvaras med
+  HTTP 500 enligt FBFF-FR-01.5.
+- **FBFF-FR-07.4** Eventets källa ska vara BFF:ens applikationsnamn, och ska kunna ändras via
+  konfiguration.
 
 ---
 
