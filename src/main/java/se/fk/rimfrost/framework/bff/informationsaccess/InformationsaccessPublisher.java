@@ -52,7 +52,7 @@ public class InformationsaccessPublisher
     * @throws InformationsaccessPublishException om svaret saknar informationsaccess-data eller
     *       om eventet inte kan publiceras (FBFF-FR-07.3)
     */
-   public void publish(UUID handlaggningId,InformationsaccessResponse<?> response)
+   public void publish(UUID handlaggningId, InformationsaccessResponse<?> response)
    {
       var informationsaccess = response.informationsaccess();
       if (informationsaccess == null)
