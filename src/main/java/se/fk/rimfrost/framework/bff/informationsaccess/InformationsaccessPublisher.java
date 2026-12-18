@@ -52,7 +52,7 @@ public class InformationsaccessPublisher
     * @throws InformationsaccessPublishException om svaret saknar informationsaccess-data eller
     *       om eventet inte kan publiceras (FBFF-FR-07.3)
     */
-   public void publish(String handlaggningId, InformationsaccessResponse<?> response)
+   public void publish(UUID handlaggningId,InformationsaccessResponse<?> response)
    {
       var informationsaccess = response.informationsaccess();
       if (informationsaccess == null)
@@ -66,7 +66,7 @@ public class InformationsaccessPublisher
       event.setAnvandare(toIdtyp(informationsaccess.anvandare()));
       event.setTidpunkt(OffsetDateTime.now());
       event.setKalla(kalla());
-      event.setHandlaggningId(handlaggningId);
+      event.setHandlaggningId(handlaggningId.toString());
       event.setUppgiftId(informationsaccess.uppgiftId().toString());
       event.setRegelId(informationsaccess.regelId().toString());
       event.setRegelVersion(informationsaccess.regelVersion());

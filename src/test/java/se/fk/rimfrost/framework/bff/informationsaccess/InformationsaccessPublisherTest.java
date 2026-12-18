@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class InformationsaccessPublisherTest
 {
-   private static final String HANDLAGGNING_ID = "550e8400-e29b-41d4-a716-446655440000";
+   private static final UUID HANDLAGGNING_ID = UUID.fromString("550e8400-e29b-41d4-a716-446655440000");
    private static final UUID UPPGIFT_ID = UUID.fromString("8a2b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d");
    private static final UUID REGEL_ID = UUID.fromString("a11f3429-3a6b-4389-ba1c-c2747b0fb45b");
    private static final String ANVANDARE_TYP_ID = "9b1e4f2a-6c3d-4e8b-a7f5-2d0c1b9e8a36";
@@ -32,7 +32,7 @@ class InformationsaccessPublisherTest
    {
    }
 
-   record Data(String handlaggningId, Kund kund)
+   record Data(UUID handlaggningId, Kund kund)
    {
    }
 
@@ -68,7 +68,7 @@ class InformationsaccessPublisherTest
             () -> assertFalse(event.getTidpunkt().isBefore(fore)),
             () -> assertFalse(event.getTidpunkt().isAfter(efter)),
             () -> assertEquals(APPLICATION_NAME, event.getKalla()),
-            () -> assertEquals(HANDLAGGNING_ID, event.getHandlaggningId()),
+            () -> assertEquals(HANDLAGGNING_ID.toString(), event.getHandlaggningId()),
             () -> assertEquals(UPPGIFT_ID.toString(), event.getUppgiftId()),
             () -> assertEquals(REGEL_ID.toString(), event.getRegelId()),
             () -> assertEquals("1", event.getRegelVersion()),
