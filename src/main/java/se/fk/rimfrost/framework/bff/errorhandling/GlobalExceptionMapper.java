@@ -19,6 +19,8 @@ public class GlobalExceptionMapper
 {
    private static final Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionMapper.class);
 
+   static final String LOGGING_RESPONSE_FILTER = "se.fk.github.logging.callerinfo.filter.LoggingContextClientResponseFilter";
+
    @ServerExceptionMapper
    public Response handleWebApplicationException(WebApplicationException e)
    {
@@ -38,10 +40,12 @@ public class GlobalExceptionMapper
    // Catch-all: handles exceptions not matched above. In particular, LoggingContextClientResponseFilter
    // from fk-logging NPEs when there are no response headers (connection-reset scenario), which bypasses
    // the ProcessingException path. Walking suppressed exceptions finds the underlying IOException.
+   // Sometimes that NPE carries no IOException at all; then the frame it was thrown from is the only
+   // sign that it was a transport failure (FBFF-FR-01.6).
    @ServerExceptionMapper
    public Response handleException(Exception e)
    {
-      if (isNetworkError(e))
+      if (isNetworkError(e) || isLoggingFilterNpe(e))
       {
          LOGGER.error("Backend unreachable", e);
          return Response.status(502).entity(new ErrorResponse("Upstream unavailable")).build();
@@ -70,6 +74,20 @@ public class GlobalExceptionMapper
             queue.add(t.getCause());
          for (Throwable s : t.getSuppressed())
             queue.add(s);
+      }
+      return false;
+   }
+
+   // On a reset connection the response has no headers, and fk-logging's response filter
+   // dereferences them unguarded. Remove this check once fk-logging guards the null.
+   private static boolean isLoggingFilterNpe(Throwable e)
+   {
+      if (!(e instanceof NullPointerException))
+         return false;
+      for (StackTraceElement frame : e.getStackTrace())
+      {
+         if (LOGGING_RESPONSE_FILTER.equals(frame.getClassName()))
+            return true;
       }
       return false;
    }

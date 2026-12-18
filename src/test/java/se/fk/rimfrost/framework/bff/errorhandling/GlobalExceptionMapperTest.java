@@ -73,6 +73,32 @@ class GlobalExceptionMapperTest
    }
 
    @Test
+   @DisplayName("FBFF-FR-01.6: NPE från fk-loggningens responsfilter utan IOException mappas till HTTP 502")
+   void handleException_loggingFilterNpe_returns502()
+   {
+      NullPointerException npe = new NullPointerException("no response headers");
+      npe.setStackTrace(new StackTraceElement[]
+      {
+            new StackTraceElement(GlobalExceptionMapper.LOGGING_RESPONSE_FILTER, "filter", null, -1)
+      });
+
+      Response response = mapper.handleException(npe);
+
+      assertEquals(502, response.getStatus());
+      assertEquals(new ErrorResponse("Upstream unavailable"), response.getEntity());
+   }
+
+   @Test
+   @DisplayName("FBFF-FR-01.6: NPE från annan källa mappas till HTTP 500")
+   void handleException_otherNpe_returns500()
+   {
+      Response response = mapper.handleException(new NullPointerException("bug"));
+
+      assertEquals(500, response.getStatus());
+      assertEquals(new ErrorResponse("Internal server error"), response.getEntity());
+   }
+
+   @Test
    @DisplayName("FBFF-FR-01.3: Cirkulär orsakskedja fastnar inte i oändlig loop")
    void handleException_circularCause_doesNotHang()
    {
