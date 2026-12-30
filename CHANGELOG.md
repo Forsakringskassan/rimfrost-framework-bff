@@ -2,6 +2,15 @@
 
 Changelog of rimfrost-framework-bff.
 
+## 0.1.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([f17e7](https://github.com/Forsakringskassan/rimfrost-framework-bff/commit/f17e7c7441719e5) Ulf Slunga)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([c8da0](https://github.com/Forsakringskassan/rimfrost-framework-bff/commit/c8da0ab24dfd495) renovate[bot])  
 ## 0.0.5 (2026-12-18)
 
 ### Bug Fixes
